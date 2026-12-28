@@ -1,6 +1,8 @@
 # yaml-language-server: $schema=https://taskfile.dev/schema.json
 version: "3"
 
+dotenv: [".env"]
+
 tasks:
   init:
     desc: Install and initialize Lefthook.
