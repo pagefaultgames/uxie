@@ -31,7 +31,7 @@ var deleteTopic = command{
 			MaxLength:    100,
 			AutoComplete: true,
 		}},
-		AutoCompleteHandler: helpTopicAutocompleteFunc("topic", false),
+		AutoCompleteHandler: autocompleteHandler("topic", fetchTopicCandidates),
 		SlashCommandHandler: handleDeleteTopic,
 	},
 }

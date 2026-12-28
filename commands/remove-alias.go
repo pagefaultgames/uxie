@@ -30,7 +30,7 @@ var removeAlias = command{
 			MaxLength:    MAX_TOPIC_NAME_LENGTH,
 			AutoComplete: true,
 		}},
-		AutoCompleteHandler: aliasAutocompleteFunc("alias"),
+		AutoCompleteHandler: autocompleteHandler("alias", fetchAliasCandidates),
 		SlashCommandHandler: handleRemoveAlias,
 	},
 }

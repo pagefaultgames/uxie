@@ -66,7 +66,7 @@ var migrations = []migration{
 
 // runMigrations runs all pending migrations on the given database store, returning the first error encountered.
 // A non-nil error will abort the transaction and result in no changes being applied to the database.
-func runMigrations(ctx context.Context, db *sql.DB) error {
+func runMigrations(ctx context.Context, db *sql.DB) (err error) {
 	var schemaVersion int
 	if err := db.QueryRow(`SELECT version FROM schema_version LIMIT 1`).
 		Scan(&schemaVersion); err != nil {
