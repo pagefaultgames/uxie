@@ -38,7 +38,11 @@ var helpCommand = command{
 				Required:    false,
 			},
 		},
-		AutoCompleteHandler: helpTopicAutocompleteFunc("topic", true),
+		AutoCompleteHandler: autocompleteHandler(
+			"topic",
+			fetchTopicCandidates,
+			fetchAliasCandidates,
+		),
 		SlashCommandHandler: showHelpTopic,
 	},
 }

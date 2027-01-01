@@ -30,6 +30,16 @@ var (
 )
 
 func main() {
+	closeLog, err := utils.InitLogging()
+	if err != nil {
+		panic(fmt.Sprintf("failed to initialize logging: %v\n", err))
+	}
+	defer func() {
+		if err := closeLog(); err != nil {
+			slog.Error("failed to close log file", slog.Any("error", err))
+		}
+	}()
+
 	slog.Info("Creating new Tempest client...")
 
 	httpClient := tempest.NewHTTPClient(tempest.HTTPClientOptions{

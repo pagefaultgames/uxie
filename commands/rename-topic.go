@@ -42,7 +42,7 @@ var renameTopic = command{
 				AutoComplete: false,
 			},
 		},
-		AutoCompleteHandler: helpTopicAutocompleteFunc("old-name", false),
+		AutoCompleteHandler: autocompleteHandler("old-name", fetchTopicCandidates),
 		SlashCommandHandler: handleRenameTopic,
 	},
 }

@@ -39,7 +39,7 @@ var addAlias = command{
 				MaxLength:   MAX_ALIAS_NAME_LENGTH,
 			},
 		},
-		AutoCompleteHandler: helpTopicAutocompleteFunc("topic", false),
+		AutoCompleteHandler: autocompleteHandler("topic", fetchTopicCandidates),
 		SlashCommandHandler: handleAddAlias,
 	},
 }
