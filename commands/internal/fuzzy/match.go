@@ -13,7 +13,6 @@ import (
 
 // MatchOptions contains options for [Match].
 // The zero value matches exact substrings with no result limit.
-
 type MatchOptions struct {
 	// MaxDist is the maximum substring edit distance for valid matches,
 	// used to prune out distant choices.
